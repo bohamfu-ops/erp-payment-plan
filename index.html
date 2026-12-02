@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>外贸 ERP 分段付款方案</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#F5F5F7; --card:#FFFFFF; --card2:#FAFAFC; --line:#E5E5EA; --line2:#F0F0F3;
+  --ink:#1D1D1F; --ink2:#3A3A3C; --muted:#6E6E73; --faint:#8E8E93;
+  --accent:#0071E3; --accent-ink:#0060DF; --accent-soft:#E8F1FD;
+  --ok:#248A3D; --ok-soft:#E9F7EE; --warn:#A65400; --warn-soft:#FFF4E5; --bad:#C7251B; --bad-soft:#FDECEC;
+  --yz:#4B49C9; --yz-soft:#EEEDFC; --seg:#E8E8ED; --seg-on:#FFFFFF; --input:#FFFFFF;
+  --glass:rgba(245,245,247,.74);
+  --shadow-s:0 1px 2px rgba(0,0,0,.06);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  --font-d:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+:root[data-skin="dark"]{
+  --bg:#141416; --card:#1C1C1F; --card2:#202023; --line:#2C2C30; --line2:#242427;
+  --ink:#F2F2F4; --ink2:#D1D1D6; --muted:#98989D; --faint:#76767B;
+  --accent:#3D6FD1; --accent-ink:#8EB4F2; --accent-soft:#1F2A3C;
+  --ok:#80C997; --ok-soft:#1C3024; --warn:#DDB16B; --warn-soft:#352B1C; --bad:#EE8C82; --bad-soft:#3A1F1E;
+  --yz:#B3B0F7; --yz-soft:#27263D; --seg:#2A2A2D; --seg-on:#3A3A3E; --input:#232326;
+  --glass:rgba(20,20,22,.78);
+  --shadow-s:0 1px 2px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark){:root:not([data-skin="light"]):not([data-theme="light"]){
+  --bg:#141416; --card:#1C1C1F; --card2:#202023; --line:#2C2C30; --line2:#242427;
+  --ink:#F2F2F4; --ink2:#D1D1D6; --muted:#98989D; --faint:#76767B;
+  --accent:#3D6FD1; --accent-ink:#8EB4F2; --accent-soft:#1F2A3C;
+  --ok:#80C997; --ok-soft:#1C3024; --warn:#DDB16B; --warn-soft:#352B1C; --bad:#EE8C82; --bad-soft:#3A1F1E;
+  --yz:#B3B0F7; --yz-soft:#27263D; --seg:#2A2A2D; --seg-on:#3A3A3E; --input:#232326;
+  --glass:rgba(20,20,22,.78);
+  --shadow-s:0 1px 2px rgba(0,0,0,.4);
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1040px;margin:0 auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:12px}
+.top b{font-family:var(--font-d);font-size:15px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;background:var(--warn-soft);color:var(--warn);font-weight:600;white-space:nowrap}
+.sp{flex:1}
+.seg{display:inline-flex;background:var(--seg);border-radius:8px;padding:2px}
+.seg button{border:0;background:none;padding:3px 10px;border-radius:6px;cursor:pointer;font-size:12.5px;color:var(--muted)}
+.seg button.on{background:var(--seg-on);color:var(--ink);box-shadow:var(--shadow-s)}
+main{max-width:1040px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--font-d);font-size:30px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.2}
+.lead{color:var(--muted);margin:0 0 26px;max-width:720px}
+h2{font-family:var(--font-d);font-size:20px;letter-spacing:-.01em;margin:40px 0 4px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-s)}
+.pad{padding:18px 20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{padding:14px 16px}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi b{font-family:var(--font-d);font-size:22px;letter-spacing:-.01em}
+.total{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.total input{width:180px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);font-family:var(--mono)}
+.total span{color:var(--muted);font-size:12.5px}
+/* 时间轴 */
+.bar{display:flex;height:34px;border-radius:9px;overflow:hidden;margin:4px 0 6px}
+.bar div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;min-width:0;white-space:nowrap;overflow:hidden}
+.legend{display:flex;justify-content:space-between;color:var(--faint);font-size:11.5px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;background:var(--card2)}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);white-space:nowrap;text-align:right}
+th.num{text-align:right}
+.ms{font-weight:600;white-space:nowrap}
+.ms i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;vertical-align:1px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.tw{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ul.clean{margin:0;padding-left:18px}
+ul.clean li{margin:3px 0}
+.pill{display:inline-block;font-size:11.5px;padding:0 8px;border-radius:99px;font-weight:600;white-space:nowrap;line-height:20px}
+.p-std{background:var(--ok-soft);color:var(--ok)}
+.p-ask{background:var(--warn-soft);color:var(--warn)}
+.p-p2{background:var(--yz-soft);color:var(--yz)}
+.p-dup{background:var(--seg);color:var(--muted)}
+.note{border-left:3px solid var(--accent);padding:10px 14px;background:var(--accent-soft);border-radius:0 10px 10px 0;margin:12px 0;color:var(--ink2)}
+details{border-top:1px solid var(--line2)}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;padding:13px 20px;font-weight:600;display:flex;align-items:center;gap:10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"›";color:var(--faint);transition:transform .2s;display:inline-block;width:10px}
+details[open] summary::before{transform:rotate(90deg)}
+summary .cnt{color:var(--faint);font-weight:400;font-size:12.5px}
+details .tw{padding:0 6px 10px}
+.foot{margin-top:40px;color:var(--faint);font-size:12px}
+@media (max-width:760px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:1fr}
+  h1{font-size:24px}
+  th,td{padding:9px 10px}
+  .bar div span{display:none}
+}
+@media print{.top{position:static}.seg{display:none}details{break-inside:avoid}}
+</style>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('erp5-skin')}catch(e){}
+if(!s){s=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+document.documentElement.setAttribute('data-skin',s==='dark'?'dark':'light')})();
+</script>
+<div class="top"><div class="in">
+  <b>外贸 ERP · 第一阶段</b><span class="tag">草稿</span>
+  <span class="sp"></span>
+  <div class="seg" id="skin"><button data-v="light">浅色</button><button data-v="dark">深色</button></div>
+</div></div>
+
+<main>
+<h1>分段付款与交付方案</h1>
+<p class="lead">依据《需求汇总 · 第一阶段》整理。按模块分四次交付、每次交付后验收付款，上线后陪跑两个月。</p>
+
+<div class="total">
+  <label for="amt"><b>合同总价（含税）</b></label>
+  <input id="amt" inputmode="decimal" placeholder="输入金额，自动计算各期">
+  <span>未填写时只显示比例</span>
+</div>
+
+<div class="kpis">
+  <div class="card kpi"><small>首期款（签约）</small><b id="k1">30%</b></div>
+  <div class="card kpi"><small>四次交付累计</small><b id="k2">90%</b></div>
+  <div class="card kpi"><small>尾款（上线满 30 天）</small><b id="k3">10%</b></div>
+  <div class="card kpi"><small>陪跑期</small><b>2 个月</b></div>
+</div>
+
+<div class="card pad">
+  <div class="bar" id="bar"></div>
+  <div class="legend"><span>签约</span><span>2027-01</span><span>2027-02</span><span>2027-03</span><span>2027-04</span><span>上线 +30 天</span></div>
+</div>
+
+<h2>付款节点</h2>
+<p class="sub">日期为预计交付日，以双方确认的需求清单为准；遇客户方资料或验收延迟，后续节点顺延。</p>
+<div class="card tw">
+<table id="tbl">
+  <thead><tr><th>节点</th><th>交付内容</th><th>付款条件</th><th>预计日期</th><th class="num">比例</th><th class="num">金额</th></tr></thead>
+  <tbody></tbody>
+</table>
+</div>
+
+<h2>验收与付款规则</h2>
+<p class="sub">每一期都按同一套规则执行，避免验收拖延或范围无限扩大。</p>
+<div class="grid2">
+  <div class="card pad">
+    <b>验收</b>
+    <ul class="clean small">
+      <li>每期交付后提供测试环境与操作说明，贵司在 <b>5 个工作日</b>内完成验收。</li>
+      <li>验收只针对本期清单内的功能是否按需求运作；逾期未提出书面问题，视为验收通过。</li>
+      <li>本期发现的缺陷由我方修正，不影响该期付款；严重缺陷（无法使用的主流程）修正后再验收。</li>
+      <li>贵司需指定各部门一位验收人（销售、商务、采购、财务）。</li>
+    </ul>
+  </div>
+  <div class="card pad">
+    <b>付款与变更</b>
+    <ul class="clean small">
+      <li>验收通过后 <b>7 个工作日</b>内付款；付款到账后开始下一期开发。</li>
+      <li>清单以外的新增或修改需求，另立变更单评估工时与费用，不影响当期验收与付款。</li>
+      <li>陪跑期内包含问题修正、操作培训与小幅调整（字段、筛选、导出格式），不另收费。</li>
+      <li>尾款以正式上线满 30 天为条件，不以“无新增需求”为条件。</li>
+    </ul>
+  </div>
+</div>
+
+<h2>需求评估</h2>
+<p class="sub">需求汇总共 <b id="nAll">-</b> 条，其中重复 2 条、待讨论 1 条。下面列出签约前需要先确认的事项。</p>
+
+<div class="grid2">
+  <div class="card pad">
+    <b><span class="pill p-ask">需澄清</span>&nbsp; 签约前确认做法</b>
+    <ul class="clean small">
+      <li><b>电子盖章</b>（合同章、报关专用章、各类印章申请）：第一阶段做“审批后套印印章图片”；如需具法律效力的认证电子签章，需接第三方签章服务，另计。</li>
+      <li><b>客户专属单据模板</b>（PI、CI、PL、对账单）：第一阶段提供通用模板＋按客户保存栏位与抬头设定；不做可视化排版编辑器。</li>
+      <li><b>SN 区间展开</b>：请提供序列号编码规则与样本。</li>
+      <li><b>装箱数据上传</b>、<b>法定双单位</b>、<b>单证联动规则</b>：请提供现用表格样本各一份。</li>
+      <li><b>水单认领多银行</b>：以上传水单、手动认领为主，不直连银行接口。</li>
+      <li><b>物料需求与请购</b>：需求汇总标注“待讨论”，签约前确认是否列入本期。</li>
+      <li><b>历史资料导入</b>：本期导入客户、供应商、产品、未结订单与未结应收应付；历史已结单据如需导入另议。</li>
+    </ul>
+  </div>
+  <div class="card pad">
+    <b><span class="pill p-p2">建议二期</span>&nbsp; 不列入本期范围</b>
+    <ul class="clean small">
+      <li>需求确认表勾选“要”、但需求汇总尚未展开的项目：<b>总账与关账、成本与单票利润、呆滞与 ABC 分析、汇率锁定与调汇、出口退税资料</b>。建议待第一阶段上线、数据稳定后再细化。</li>
+      <li>生产相关（工单、委外加工、BOM）本次未选，沿用现有系统；如需数据对接，另行评估。</li>
+      <li>委托代销、国际贸易单一窗口、客户与外协厂门户：贵司已标“之后再说”。</li>
+    </ul>
+    <div class="note small">二期可在第一阶段陪跑期内一并评估报价，衔接不中断。</div>
+  </div>
+</div>
+
+<h2>需求清单与交付节点对照</h2>
+<p class="sub">每条需求只归属一个节点。<span class="pill p-std">标准</span> 按需求实现　<span class="pill p-ask">需澄清</span> 见上方说明　<span class="pill p-dup">合并</span> 与其他条目重复</p>
+<div class="card" id="reqs"></div>
+
+<p class="foot">草稿 · 金额、日期与范围以正式合同为准。</p>
+</main>
+
+<script>
+const MS=[
+ {id:'签约',c:'#8E8E93',pct:30,date:'签约日',cond:'签订合同、确认需求清单',
+  what:'确认第一阶段需求清单（本文件附表），开立测试环境'},
+ {id:'M1',c:'#0071E3',pct:15,date:'2027-01-15',cond:'M1 验收通过',
+  what:'销售基础：产品资料与编码规则、权限设置、客户管理、报价管理、合同 PI／销售订单、订单变更记录、样品订单'},
+ {id:'M2',c:'#4B49C9',pct:15,date:'2027-02-26',cond:'M2 验收通过',
+  what:'出运与单证（分批出货、装箱、PI/CI/PL、对账单、文件归档、报关资料）、售后 RMA 与换货、业绩提成、工作台'},
+ {id:'M3',c:'#248A3D',pct:15,date:'2027-03-26',cond:'M3 验收通过',
+  what:'采购：供应商、采购单与导出、采购查询；仓库：来货登记与检验、三种入库与库存来源；应付：按入库单对账'},
+ {id:'M4',c:'#A65400',pct:15,date:'2027-04-23',cond:'M4 验收通过、全系统试运行',
+  what:'财务：水单认领与预收、应付三单匹配与付款申请、结汇申请与复核、费用报销；盖章流程；对比报表；历史资料导入'},
+ {id:'尾款',c:'#6E6E73',pct:10,date:'2027-05-28',cond:'正式上线满 30 天',
+  what:'陪跑期（至 2027-06-25）：问题修正、操作培训、小幅调整'}
+];
+// [节点, 模块, 需求, 标记]
+const R=[
+ ['M2','工作台','销售概览：已下单未出货、已出货未收款、未关闭客诉；当月／季／年 下单、出货、收款、未收金额','std'],
+ ['M2','工作台','未交货订单显示交期','std'],
+ ['M2','工作台','销售目标与完成度：业务员个人、经理部门、老板全公司','std'],
+ ['M1','客户管理','客户列表字段（代码、国家地区、区域、联系人、优先级、状态、最近联系、本年业绩、建档日期）','std'],
+ ['M1','客户管理','客户明细：代码规则、简称、公司资料与收付款账户、联系人、合作状态、贸易与付款条件、信用额度、统计数字','std'],
+ ['M1','客户管理','跟进记录按年度／季度折叠，可按内容、型号、单号搜索','std'],
+ ['M1','客户管理','订单记录按年度／季度折叠并统计金额','std'],
+ ['M1','客户管理','报价记录按年度／季度留档，含明细、状态、金额','std'],
+ ['M2','客户管理','客诉记录与处理进度','std'],
+ ['M1','客户管理','客户定制需求（标签、包装、兼容、报关品名、物流）存档，下单时提示','std'],
+ ['M1','报价管理','报价记录与跟进、转 PI、按客户报价表、按年度／季度／客户／状态筛选、导出报价单','std'],
+ ['M1','报价管理','客户历史报价对比：同料号对齐、价差高亮','std'],
+ ['M1','报价管理','底价风险校验：低于底价提示，转订单时提示审批人','std'],
+ ['M1','合同 PI','订单页显示采购、生产、质检、入库、发货、收款进度','std'],
+ ['M1','合同 PI','PI 列表显示收款记录与交期；测试／验货报告关联订单','std'],
+ ['M1','合同 PI','PI 按客户分组，统计与导出','std'],
+ ['M1','合同 PI','订单列表按明细行（一行一个料号）展示','std'],
+ ['M1','合同 PI','明细增加 SN、备注、附件；按订单号、PO、SN、MPN 搜索；多条件筛选','std'],
+ ['M1','合同 PI','SN 区间自动展开为完整列表并导出','ask'],
+ ['M1','合同 PI','样品订单标记，同步到样品与借出跟进','std'],
+ ['M2','合同 PI','换货流程（与售后换货闭环合并实现）','dup'],
+ ['M1','合同 PI','订单关联收款，自动计算已收与未收','std'],
+ ['M4','合同 PI','客户订单季度／年度对比报表（与报表分析合并实现）','dup'],
+ ['M1','订单变更','保留修改前后内容、修改人、时间与审批记录','std'],
+ ['M1','样品与借出','免费／收费样品下单、进度跟进、回收、分析报告与 SN 批次归档','std'],
+ ['M2','出运与单证','分批出货：每次数量、金额、日期、物流单号、剩余未发','std'],
+ ['M2','出运与单证','包装完成后上传装箱数据生成单据','ask'],
+ ['M2','出运与单证','PI、CI、PL 自动生成、保存历史版本、客户专属格式','ask'],
+ ['M2','出运与单证','出运录入物流单号，供运费月结对账查询','std'],
+ ['M2','出运与单证','出货后自动生成客户对账单，格式按客户保存','std'],
+ ['M2','出运与单证','出运明细字段：是否报关、产地证、客户货号、中文品名、出货日期、排序','std'],
+ ['M2','出运与单证','同品名同采购商自动合并，生成报关明细','std'],
+ ['M2','出运与单证','报关资料字段与自动套印报关专用章','ask'],
+ ['M2','出运与单证','单证联动规则（抬头、品名单位、境外收货人）','ask'],
+ ['M2','出运与单证','法定双单位（如条数与米数）','ask'],
+ ['M2','出运与单证','出货文件归档（回传合同、提单、标签、验货报告、序列号文件等）与检索','std'],
+ ['M2','售后 RMA','RMA 核心字段，SN 反查订单','std'],
+ ['M2','售后 RMA','处理全记录：问题、原因、措施、时间线','std'],
+ ['M2','售后 RMA','失效分析报告上传归档','std'],
+ ['M2','售后 RMA','换货闭环：不良品退货＋新品出库联动','std'],
+ ['M2','售后 RMA','码文件等需求文件申请：绑定订单、审批后发布、历史记录','std'],
+ ['M2','售后 RMA','退货绑定订单、录入退货物流单号、检索与导出','std'],
+ ['M2','业绩提成','当月已收款、无客诉的出货订单生成提成表','std'],
+ ['M3','采购','供应商资料：全称、地址、开户行、账号、联系人与手机','std'],
+ ['M3','采购','物料需求与请购（需求汇总标注待讨论）','ask'],
+ ['M3','采购','采购单明细字段：产品编码、客户货号、厂商名、兼容、写码型号、备注、附件','std'],
+ ['M3','采购','生成采购订单：自动带入表头、自定义表尾与格式','std'],
+ ['M3','采购','导出 Excel／Word／PDF，PDF 可选套印采购合同章','ask'],
+ ['M3','采购','采购订单多维查询，导出字段自选、明细／汇总','std'],
+ ['M3','仓库','来货登记 → 检验（合格／不合格／特采）→ 上传验货报告 → 审批 → 入库','std'],
+ ['M3','仓库','采购入库、免费样品入库、客户退货入库；出库选批次；按库存来源筛选','std'],
+ ['M3','应付对账','按入库单勾选对账，显示订单／入库／出货／库存／退货数量，差异备注或挂起','std'],
+ ['M4','财务','水单认领：多银行、水单上传、对应业务员；预收款','ask'],
+ ['M4','财务','应付三单匹配关联 PI、已付／未付／本次申请、备注；付款信息；申请额不超过订单额','std'],
+ ['M4','财务','结汇：按银行流水选单申请、复核','std'],
+ ['M4','财务','费用报销：业务费用（关联发票与业务单据）、日常费用，对公／对私','std'],
+ ['M4','盖章管理','上传 PDF 申请盖章，多种章型，审批后自取、下载打印带章','ask'],
+ ['M4','盖章管理','从出货单、合同、对账单直接发起盖章','std'],
+ ['M4','报表分析','客户订单季度／年度对比：料号对齐、同比、筛选、导出 Excel','std'],
+ ['M1','基础设置','助理与主管的数据权限：查询、修改、撤回','std'],
+ ['M1','基础数据','产品资料统一维护与搜索；基础编码＋衍生编码，按基础编码汇总','std']
+];
+const LBL={std:['标准','p-std'],ask:['需澄清','p-ask'],dup:['合并','p-dup']};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>'¥'+n.toLocaleString('zh-CN',{minimumFractionDigits:0,maximumFractionDigits:2});
+
+function render(){
+  const raw=($('#amt').value||'').replace(/[,，\s¥￥]/g,'');
+  const total=parseFloat(raw);
+  const has=isFinite(total)&&total>0;
+  const amt=p=>has?fmt(Math.round(total*p)/100):'—';
+  $('#tbl tbody').innerHTML=MS.map(m=>`<tr>
+    <td class="ms"><i style="background:${m.c}"></i>${m.id}</td>
+    <td>${esc(m.what)}</td><td class="muted small">${esc(m.cond)}</td>
+    <td class="num" style="text-align:left">${m.date}</td>
+    <td class="num">${m.pct}%</td><td class="num">${amt(m.pct)}</td></tr>`).join('')+
+    `<tr><td class="ms">合计</td><td></td><td></td><td></td><td class="num"><b>${MS.reduce((a,m)=>a+m.pct,0)}%</b></td><td class="num"><b>${has?fmt(total):'—'}</b></td></tr>`;
+  $('#bar').innerHTML=MS.map(m=>`<div style="flex:${m.pct};background:${m.c}" title="${m.id} ${m.pct}%"><span>${m.id} ${m.pct}%</span></div>`).join('');
+  $('#k1').textContent=has?amt(30):'30%';
+  $('#k2').textContent=has?amt(90):'90%';
+  $('#k3').textContent=has?amt(10):'10%';
+}
+function renderReqs(){
+  $('#nAll').textContent=R.length;
+  $('#reqs').innerHTML=MS.filter(m=>R.some(r=>r[0]===m.id)).map((m,i)=>{
+    const rows=R.filter(r=>r[0]===m.id);
+    return `<details${i===0?' open':''}><summary><span class="ms"><i style="background:${m.c}"></i>${m.id}</span>${esc(m.what.split('：')[0])}<span class="cnt">${rows.length} 条 · ${m.date}</span></summary>
+    <div class="tw"><table><thead><tr><th style="width:110px">模块</th><th>需求</th><th style="width:80px">标记</th></tr></thead><tbody>${
+      rows.map(r=>`<tr><td class="muted small">${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="pill ${LBL[r[3]][1]}">${LBL[r[3]][0]}</span></td></tr>`).join('')
+    }</tbody></table></div></details>`;
+  }).join('');
+}
+function setSkin(v){
+  document.documentElement.setAttribute('data-skin',v);
+  try{localStorage.setItem('erp5-skin',v)}catch(e){}
+  document.querySelectorAll('#skin button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+}
+$('#skin').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSkin(b.dataset.v)});
+document.querySelectorAll('#skin button').forEach(b=>b.classList.toggle('on',b.dataset.v===document.documentElement.getAttribute('data-skin')));
+$('#amt').addEventListener('input',render);
+function follow(){let saved=null;try{saved=localStorage.getItem('erp5-skin')}catch(e){}
+  if(saved)return;const t=document.documentElement.getAttribute('data-theme');
+  const v=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-skin',v);
+  document.querySelectorAll('#skin button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
+new MutationObserver(follow).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',follow);
+render();renderReqs();
+</script>
+
+</html>
